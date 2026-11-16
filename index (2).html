@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graham Bagley — Petroleum Engineering E-Portfolio</title>
+<meta name="description" content="E-portfolio of Graham Herbert Bagley, final-year BEng (Hons) Petroleum Engineering student.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#0c3a69; --paper2:#0a3260; --prgb:10,50,96; --ink:#eaf3fc; --muted:#a8c4e2; --faint:rgba(234,243,252,.18);
+    --line:rgba(234,243,252,.55); --cyan:#8fd8ff; --red:#ffb070;
+    --maxw:1080px; --sw:96px;
+    --mono:"IBM Plex Mono",ui-monospace,monospace; --cond:"Barlow Condensed",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    color:var(--ink);font:15.5px/1.7 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+    padding-right:var(--sw);
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(rgba(234,243,252,.11) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(234,243,252,.11) 1px,transparent 1px),
+      linear-gradient(rgba(234,243,252,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(234,243,252,.045) 1px,transparent 1px),
+      radial-gradient(1200px 800px at 30% 10%,rgba(255,255,255,.06),transparent 70%);
+    background-size:100px 100px,100px 100px,20px 20px,20px 20px,100% 100%;
+    background-attachment:fixed;
+  }
+  body{transition:background-color .5s ease}
+  body[data-theme="plo"]{--paper:#3d2470;--paper2:#331d61;--prgb:51,29,97;--cyan:#d9bfff;--muted:#cdbbe8}
+  body[data-theme="swot"]{--paper:#0e4b38;--paper2:#0b3f2f;--prgb:11,63,47;--cyan:#93f0c6;--muted:#b4dccb}
+  body[data-theme="projects"]{--paper:#741528;--paper2:#621021;--prgb:98,16,33;--cyan:#ffb8c6;--muted:#ecbcc5;--red:#ffd27a}
+  a{color:inherit}
+
+  /* tabs */
+  .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  .tabs a{display:flex;align-items:center;gap:8px;padding:8px 12px;text-decoration:none;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid transparent;white-space:nowrap}
+  .tabs a i{width:10px;height:10px;border:1.5px solid var(--ink);display:inline-block}
+  .tabs a b{font-weight:600;color:var(--ink);opacity:.6}
+  .tabs a:hover{color:var(--ink)}
+  .tabs a[aria-selected="true"]{color:var(--ink);border-color:var(--line);background:rgba(255,255,255,.07)}
+  .tabs a[aria-selected="true"] b{opacity:1}
+  .tab-about i{background:#1d5fa3}.tab-plo i{background:#6d42b8}.tab-swot i{background:#1d8a62}.tab-projects i{background:#b8233f}
+  [data-panel][hidden]{display:none}
+  /* paper unroll on tab open */
+  [data-panel]{position:relative}
+  .roller{position:absolute;left:-8px;right:-8px;top:0;height:24px;z-index:6;pointer-events:none;border-radius:12px;
+    border:1px solid var(--line);
+    background:
+      repeating-linear-gradient(90deg,transparent 0 19px,rgba(234,243,252,.12) 19px 20px),
+      linear-gradient(180deg,rgba(255,255,255,.45) 0%,var(--paper) 30%,var(--paper2) 65%,rgba(0,0,0,.55) 100%);
+    box-shadow:0 10px 16px -4px rgba(0,0,0,.45),0 -2px 6px rgba(0,0,0,.2)}
+  .roller::before,.roller::after{content:"";position:absolute;top:3px;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink);background:var(--paper2)}
+  .roller::before{left:-12px}.roller::after{right:-12px}
+
+  @media(max-width:860px){nav .wrap{gap:12px}.tabs a{padding:7px 8px}.tabs a span{display:none}}
+
+  /* PLO placeholder */
+  .reserved{border:1.5px dashed var(--line);min-height:340px;display:grid;place-items:center;text-align:center;padding:40px;
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px)}
+  .reserved b{display:block;font:700 28px var(--cond);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  .reserved span{font:12px var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+  /* SWOT */
+  .swot{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink)}
+  .quad{padding:26px 26px 22px;position:relative;min-height:260px}
+  .quad:nth-child(1){border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .quad:nth-child(2){border-bottom:1px solid var(--line)}
+  .quad:nth-child(3){border-right:1px solid var(--line)}
+  .quad .L{position:absolute;right:18px;top:6px;font:700 92px/1 var(--cond);color:transparent;-webkit-text-stroke:1.2px var(--line);pointer-events:none}
+  .quad h3{margin-bottom:4px}
+  .quad .sub{font:11px var(--mono);color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+  .quad ul{list-style:none;position:relative}
+  .quad li{padding:8px 0 8px 22px;border-bottom:1px dashed var(--faint);font-size:14.5px;position:relative}
+  .quad li:last-child{border-bottom:none}
+  .quad li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;border:1.3px solid var(--cyan);transform:rotate(45deg)}
+  .axis{display:flex;justify-content:space-between;font:10.5px var(--mono);color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-top:10px}
+  @media(max-width:760px){.swot{grid-template-columns:1fr}.quad{border-right:none!important;border-bottom:1px solid var(--line)!important}.quad:last-child{border-bottom:none!important}}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(var(--prgb),.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-family:var(--cond);font-weight:700;font-size:22px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+  .logo small{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.05em;margin-left:10px}
+  .links{display:flex;gap:24px}
+  .links a{text-decoration:none;color:var(--muted);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+  .links a:hover{color:var(--ink)}
+  @media(max-width:760px){.links{display:none}.logo small{display:none}}
+
+  /* drawing sheet frame */
+  .sheet{max-width:var(--maxw);margin:28px auto;border:1.5px solid var(--line);outline:1px solid var(--faint);outline-offset:6px;position:relative}
+  @media(max-width:1140px){.sheet{margin:28px 16px}}
+  .zones{display:flex;border-bottom:1px solid var(--faint)}
+  .zones span{flex:1;text-align:center;font:10px var(--mono);color:var(--muted);padding:2px 0;border-right:1px solid var(--faint)}
+  .zones span:last-child{border-right:none}
+
+  /* corner crop marks */
+  .crop{position:relative}
+  .crop::before,.crop::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--cyan);border-style:solid;pointer-events:none}
+  .crop::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+  .crop::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+
+  /* hero */
+  .hero{padding:70px 0 60px}
+  .hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
+  @media(max-width:880px){.hero-grid{grid-template-columns:1fr}}
+  .eyebrow{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase}
+  h1{font-family:var(--cond);font-weight:700;text-transform:uppercase;font-size:clamp(48px,7.5vw,92px);line-height:.95;letter-spacing:.02em;margin:16px 0 10px}
+  h1 .outline{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+  .dim{position:relative;height:22px;margin:6px 0 24px;max-width:520px}
+  .dim::before{content:"";position:absolute;left:0;right:0;top:10px;border-top:1px solid var(--cyan)}
+  .dim i{position:absolute;top:3px;width:1px;height:15px;background:var(--cyan)}
+  .dim i:first-child{left:0}.dim i:last-of-type{right:0}
+  .dim b{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--paper);padding:0 10px;font:500 12px/20px var(--mono);color:var(--cyan)}
+  .dim .ah{position:absolute;top:6px;width:0;height:0;border:4px solid transparent}
+  .dim .ah.l{left:1px;border-right:9px solid var(--cyan);border-left:0}
+  .dim .ah.r{right:1px;border-left:9px solid var(--cyan);border-right:0}
+  .lede{max-width:600px;color:var(--muted);font-size:17px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+  .btn:hover{background:var(--ink);color:var(--paper)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:transparent;color:var(--ink)}
+
+  /* title block */
+  .tblock{border:1.5px solid var(--ink);font-family:var(--mono);font-size:12px;background:rgba(var(--prgb),.55)}
+  .tblock .row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line)}
+  .tblock .row:last-child{border-bottom:none}
+  .tblock .cell{padding:9px 12px;border-right:1px solid var(--line)}
+  .tblock .cell:last-child{border-right:none}
+  .tblock .full{grid-template-columns:1fr}
+  .tblock label{display:block;font-size:9.5px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+  .tblock .v{font-weight:600;color:var(--ink);font-size:13px}
+  .tblock .big{font-family:var(--cond);font-size:26px;letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
+  .stamp{display:inline-block;margin-top:4px;padding:2px 8px;border:1.5px solid var(--red);color:var(--red);font-weight:600;transform:rotate(-3deg);letter-spacing:.1em}
+
+  /* spec table (stats) */
+  .spec{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--line);margin-top:54px}
+  .spec div{padding:18px 18px 16px;border-right:1px solid var(--line)}
+  .spec div:last-child{border-right:none}
+  .spec b{display:block;font-family:var(--cond);font-size:34px;line-height:1.1;letter-spacing:.03em}
+  .spec span{font:11px/1.4 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  @media(max-width:760px){.spec{grid-template-columns:repeat(2,1fr)}.spec div:nth-child(2){border-right:none}.spec div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+  /* sections */
+  section{padding:70px 0;border-top:1px dashed var(--line)}
+  .sec-head{display:flex;align-items:center;gap:18px;margin-bottom:38px}
+  .bubble{flex:none;width:52px;height:52px;border:1.5px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:600 13px var(--mono);position:relative}
+  .bubble::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--ink)}
+  .bubble span{position:absolute;font-size:12px}
+  .bubble .t{top:7px}.bubble .b{bottom:7px;font-size:10px;color:var(--muted)}
+  h2{font-family:var(--cond);font-size:clamp(30px,4vw,44px);font-weight:700;text-transform:uppercase;letter-spacing:.05em;line-height:1}
+  .sec-head .rule{flex:1;border-top:1px solid var(--line);position:relative;top:4px}
+  .sec-head .ref{font:11px var(--mono);color:var(--muted);letter-spacing:.08em}
+  h3{font-family:var(--cond);font-size:22px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;line-height:1.15}
+  .muted{color:var(--muted)}
+
+  .box{border:1.5px solid var(--line);padding:24px;background:rgba(var(--prgb),.45)}
+
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+  .about p+p{margin-top:14px}
+  .facts dt{font:10.5px var(--mono);color:var(--cyan);text-transform:uppercase;letter-spacing:.1em}
+  .facts dd{margin:3px 0 16px;font-weight:500}
+  .facts dd:last-child{margin-bottom:0}
+  @media(max-width:820px){.about{grid-template-columns:1fr}}
+
+  /* experience = callouts */
+  .tl{position:relative;padding-left:34px}
+  .tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;border-left:1.5px dashed var(--line)}
+  .tl-item{position:relative;margin-bottom:40px}
+  .tl-item:last-child{margin-bottom:0}
+  .tl-item::before{content:"";position:absolute;left:-33px;top:5px;width:16px;height:16px;border:1.5px solid var(--cyan);background:var(--paper);transform:rotate(45deg)}
+  .tl-item.minor::before{border-color:var(--muted)}
+  .tl-meta{font:12px var(--mono);color:var(--cyan);margin-bottom:4px;letter-spacing:.04em}
+  .tl-item ul{margin:12px 0 0 18px;color:var(--muted)}
+  .tl-item li{margin-bottom:6px}
+  .tl-item li::marker{content:"— ";color:var(--cyan)}
+
+  /* projects */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .card{border:1.5px solid var(--line);background:rgba(var(--prgb),.45);display:flex;flex-direction:column;transition:border-color .2s,background .2s}
+  .card:hover{border-color:var(--ink);background:rgba(var(--prgb),.7)}
+  .card-top{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);font:10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  .card-top span{padding:7px 12px}
+  .card-top span+span{border-left:1px solid var(--line);color:var(--muted)}
+  .card-top .award{color:var(--red)}
+  .card-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .card h3{margin-bottom:10px}
+  .card p{color:var(--muted);font-size:14.5px;flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .chip{font:11px var(--mono);padding:3px 8px;border:1px dashed var(--line);color:var(--muted)}
+
+  /* skills = bill of materials */
+  .bom{width:100%;border-collapse:collapse;font-size:14.5px;border:1.5px solid var(--line)}
+  .bom th{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--cyan);text-align:left;padding:10px 14px;border-bottom:1.5px solid var(--line);border-right:1px solid var(--line);background:rgba(var(--prgb),.6)}
+  .bom td{padding:9px 14px;border-bottom:1px solid var(--faint);border-right:1px solid var(--faint);vertical-align:top}
+  .bom td:first-child{font-family:var(--mono);color:var(--muted);width:60px}
+  .bom tr:last-child td{border-bottom:none}
+  .bom th:last-child,.bom td:last-child{border-right:none}
+  .bom-wrap{overflow-x:auto}
+
+  /* education */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.edu{grid-template-columns:1fr}}
+  .edu ul{margin:14px 0 0 18px;color:var(--muted);font-size:14.5px}
+  .edu li{margin-bottom:6px}
+  .edu li::marker{content:"— ";color:var(--cyan)}
+
+  /* contact */
+  .contact{text-align:center;padding:80px 0 90px}
+  .contact h2{font-size:clamp(34px,5vw,56px);margin:14px 0 14px}
+  .contact p{max-width:560px;margin:0 auto 28px}
+  .email{font:500 clamp(15px,2.4vw,20px) var(--mono);border:1.5px solid var(--ink);padding:12px 22px;display:inline-block;word-break:break-all}
+  .contact .cta{justify-content:center}
+  #copied{display:block;height:20px;margin-top:12px;font:13px var(--mono);color:var(--cyan)}
+
+  /* pumpjack line drawing */
+  .pump-wrap{display:flex;justify-content:center;margin:0 auto 26px}
+  .pump{width:320px;max-width:85%;overflow:visible}
+  .pump *{vector-effect:non-scaling-stroke}
+  .blink{animation:blink 1.4s steps(2) infinite}
+  @keyframes blink{50%{opacity:.15}}
+
+  footer{border-top:1.5px solid var(--line);font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  footer .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
+  footer div{padding:10px 14px;border-right:1px solid var(--faint)}
+  footer div:last-child{border-right:none}
+  footer b{display:block;color:var(--ink);font-weight:600}
+  @media(max-width:760px){footer .wrap{grid-template-columns:1fr 1fr}}
+
+  /* mine shaft — section view */
+  .shaft{position:fixed;right:0;top:60px;bottom:0;width:var(--sw);z-index:5;background:var(--paper2);border-left:1.5px solid var(--line)}
+  .headframe{display:block;width:100%;height:84px}
+  .shaft-body{position:absolute;top:84px;bottom:0;left:0;right:0;overflow:hidden}
+  .stratum{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+  .s1{top:0;height:21%;background:repeating-linear-gradient(45deg,rgba(234,243,252,.22) 0 1px,transparent 1px 8px)}
+  .s2{top:21%;height:31%;background:radial-gradient(rgba(234,243,252,.35) 1px,transparent 1.4px) 0 0/7px 7px}
+  .s3{top:52%;height:32%;background:repeating-linear-gradient(0deg,rgba(234,243,252,.22) 0 1px,transparent 1px 6px)}
+  .s4{top:84%;bottom:0;background:repeating-linear-gradient(-45deg,rgba(234,243,252,.25) 0 1px,transparent 1px 7px),repeating-linear-gradient(45deg,rgba(234,243,252,.25) 0 1px,transparent 1px 7px)}
+  .stratum span{position:absolute;left:3px;top:3px;font:8.5px var(--mono);letter-spacing:.06em;color:var(--cyan);background:var(--paper2);padding:0 2px}
+  .tube{position:absolute;left:calc(50% - 15px);width:30px;top:0;bottom:0;background:var(--paper2);border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink)}
+  .tube::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed rgba(234,243,252,.35)}
+  .cable{position:absolute;left:calc(50% - .75px);width:1.5px;top:0;height:0;background:var(--ink)}
+  .cage{position:absolute;left:calc(50% - 12px);top:0;width:24px;height:36px;will-change:transform}
+  .cage svg{display:block;width:100%;height:100%}
+  .depth-dim{position:absolute;right:4px;top:0;width:1px;background:var(--red)}
+  .depth-dim::after{content:"";position:absolute;left:-4px;bottom:-1px;width:9px;border-top:1px solid var(--red)}
+  .depth{position:absolute;bottom:0;left:0;right:0;background:var(--paper);border-top:1.5px solid var(--line);padding:7px 4px;text-align:center;font:10px/1.3 var(--mono);color:var(--muted);letter-spacing:.08em}
+  .depth b{display:block;color:var(--red);font-size:15px;letter-spacing:0}
+  @media(max-width:760px){:root{--sw:46px}.stratum span{display:none}.depth{font-size:8px}.depth b{font-size:11px}}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.blink{animation:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">G. H. Bagley<small>DWG GHB-001 · REV C</small></a>
+    <div class="tabs" role="tablist">
+      <a href="#about" class="tab-about" role="tab"><i></i><b>01</b><span>About</span></a>
+      <a href="#plo" class="tab-plo" role="tab"><i></i><b>02</b><span>PLO</span></a>
+      <a href="#swot" class="tab-swot" role="tab"><i></i><b>03</b><span>SWOT</span></a>
+      <a href="#projects" class="tab-projects" role="tab"><i></i><b>04</b><span>Projects</span></a>
+    </div>
+  </div>
+</nav>
+
+<aside class="shaft" aria-hidden="true">
+  <svg class="headframe" viewBox="0 0 100 84" fill="none" stroke="#eaf3fc" stroke-linecap="round">
+    <path d="M4 80 H96" stroke-width="1.5"/>
+    <path d="M4 80 l6 4 M14 80 l6 4 M24 80 l6 4 M64 80 l6 4 M74 80 l6 4 M84 80 l6 4" stroke-width=".8" opacity=".6"/>
+    <path d="M22 80 L50 16 L78 80" stroke-width="1.8"/>
+    <path d="M30 62 H70 M38 44 H62 M30 62 L62 44 M70 62 L38 44" stroke-width="1"/>
+    <path d="M78 80 L92 52 L50 16" stroke-width="1" stroke-dasharray="3 2"/>
+    <g id="sheave">
+      <circle cx="50" cy="18" r="9" stroke="#8fd8ff" stroke-width="1.5"/>
+      <path d="M41 18 H59 M50 9 V27 M43.6 11.6 L56.4 24.4 M56.4 11.6 L43.6 24.4" stroke="#8fd8ff" stroke-width=".8"/>
+    </g>
+    <path d="M50 27 V84" stroke-width="1.5"/>
+    <circle class="blink" cx="50" cy="5" r="2" fill="#ffb070" stroke="none"/>
+  </svg>
+  <div class="shaft-body" id="shaftBody">
+    <div class="stratum s1"><span>OVB</span></div>
+    <div class="stratum s2"><span>SST</span></div>
+    <div class="stratum s3"><span>SH</span></div>
+    <div class="stratum s4"><span>KIMB</span></div>
+    <div class="tube"></div>
+    <div class="cable" id="cable"></div>
+    <div class="depth-dim" id="depthDim"></div>
+    <div class="cage" id="cage">
+      <svg viewBox="0 0 24 36" fill="none" stroke="#eaf3fc">
+        <rect x="1.5" y="3" width="21" height="31.5" stroke-width="1.5" style="fill:var(--paper2)"/>
+        <path d="M7 6 V31 M12 6 V31 M17 6 V31" stroke-width=".8" opacity=".7"/>
+        <path d="M1.5 3 L22.5 34.5 M22.5 3 L1.5 34.5" stroke-width=".5" opacity=".5"/>
+        <rect x="9" y="0" width="6" height="3" stroke-width="1"/>
+        <circle class="blink" cx="12" cy="9" r="1.8" fill="#ffb070" stroke="none"/>
+      </svg>
+    </div>
+    <div class="depth">DEPTH<b id="depth">0 m</b></div>
+  </div>
+</aside>
+
+<main class="sheet">
+  <div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+
+  <div data-panel="about">
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Petroleum Engineering · Class of 2027</div>
+          <h1>Graham Herbert<br><span class="outline">Bagley</span></h1>
+          <div class="dim" aria-hidden="true"><i></i><i></i><span class="ah l"></span><span class="ah r"></span><b>BEng (Hons) · Year 4</b></div>
+          <p class="lede">Final-year Petroleum Engineering student with hands-on operational experience in underground mining. I work across drilling engineering, reservoir characterisation and process optimisation, and I turn field data into decisions people can act on.</p>
+          <div class="cta">
+            <a class="btn primary" href="#contact">Get in touch</a>
+            <a class="btn" href="#projects">View projects →</a>
+          </div>
+        </div>
+
+        <div class="tblock crop reveal" aria-label="Drawing title block">
+          <div class="row full"><div class="cell"><label>Title</label><div class="big">Engineering E-Portfolio</div></div></div>
+          <div class="row"><div class="cell"><label>Drawn by</label><div class="v">G. H. Bagley</div></div><div class="cell"><label>Discipline</label><div class="v">Petroleum Eng.</div></div></div>
+          <div class="row"><div class="cell"><label>Institution</label><div class="v">APU · DMU (UK)</div></div><div class="cell"><label>Location</label><div class="v">Kuala Lumpur, MY</div></div></div>
+          <div class="row"><div class="cell"><label>Dwg no.</label><div class="v">GHB-2026-001</div></div><div class="cell"><label>Scale</label><div class="v">1 : 1</div></div></div>
+          <div class="row"><div class="cell"><label>Date</label><div class="v">2026</div></div><div class="cell"><label>Status</label><div class="stamp">Available</div></div></div>
+        </div>
+      </div>
+
+      <div class="spec reveal">
+        <div><b>3RD</b><span>Oil &amp; Gas Platform Design Competition</span></div>
+        <div><b>TOP 10</b><span>GoTech AI Hackathon 2025</span></div>
+        <div><b>6 MO</b><span>Placement · Petra Diamonds</span></div>
+        <div><b>LSS-GB</b><span>Lean Six Sigma Green Belt</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="about-me">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="bubble"><span class="t">01</span><span class="b">A</span></div><h2>About me</h2><div class="rule"></div><span class="ref">SHEET 1</span></div>
+      <div class="about">
+        <div class="reveal">
+          <p>I'm a final-year Petroleum Engineering student at Asia Pacific University of Technology &amp; Innovation in Kuala Lumpur, on a dual-award programme with De Montfort University (UK). My main interests are drilling engineering, reservoir characterisation and process optimisation, where careful analysis makes operations safer and more efficient.</p>
+          <p>My placement in the Geotechnical Department at Petra Diamonds' Cullinan Mine showed me how engineering decisions are made in a live, safety-critical setting. I supported production stability monitoring, carried out underground inspections and built Power BI dashboards that management used to review risk and performance.</p>
+          <p>Before university I captained my school and club swim teams and competed internationally for Zambia. That taught me the discipline, resilience and teamwork I now bring to engineering projects.</p>
+        </div>
+        <dl class="facts box crop reveal">
+          <dt>Currently</dt><dd>BEng (Hons) Petroleum Engineering, Year 4</dd>
+          <dt>Based in</dt><dd>Bukit Jalil, Kuala Lumpur, Malaysia</dd>
+          <dt>Looking for</dt><dd>Graduate roles in upstream oil &amp; gas: drilling, reservoir or production engineering</dd>
+          <dt>Memberships</dt><dd>Society of Petroleum Engineers (SPE)</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="bubble"><span class="t">02</span><span class="b">B</span></div><h2>Experience</h2><div class="rule"></div><span class="ref">SECT. B–B</span></div>
+      <div class="tl">
+        <div class="tl-item reveal">
+          <div class="tl-meta">NOV 2025 – APR 2026 · CULLINAN, SOUTH AFRICA</div>
+          <h3>Vacation Student, Geotechnical Department</h3>
+          <div class="muted">Petra Diamonds</div>
+          <ul>
+            <li>Supported production stability monitoring and operational reporting across underground operations.</li>
+            <li>Conducted underground inspections and geotechnical assessments, contributing to hazard identification and operational risk evaluation.</li>
+            <li>Produced technical reports on operational risk and performance for engineering and management review.</li>
+            <li>Developed data visualisations in Microsoft Excel and Power BI to communicate operational insights to stakeholders.</li>
+          </ul>
+        </div>
+        <div class="tl-item minor reveal">
+          <div class="tl-meta">OCT 2021 – AUG 2023 · PERTH, AUSTRALIA</div>
+          <h3>Sales Assistant</h3>
+          <div class="muted">Liquorland (East Victoria Park &amp; Trinity)</div>
+          <ul>
+            <li>Served as acting manager of a licensed premises during shifts, overseeing operations and customer service.</li>
+            <li>Handled cash, stock and compliance responsibilities in a fast-paced retail environment.</li>
+          </ul>
+        </div>
+        <div class="tl-item minor reveal">
+          <div class="tl-meta">AUG 2021 – AUG 2023 · PERTH, AUSTRALIA</div>
+          <h3>Team Member</h3>
+          <div class="muted">Event Services Australia</div>
+          <ul>
+            <li>Worked as barman and event runner at major venues including the Perth Royal Show and Optus Stadium.</li>
+            <li>Delivered fast, reliable service under pressure in high-volume event settings.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="bubble"><span class="t">03</span><span class="b">C</span></div><h2>Skills</h2><div class="rule"></div><span class="ref">BILL OF MATERIALS</span></div>
+      <div class="bom-wrap reveal">
+        <table class="bom">
+          <thead><tr><th>Item</th><th>Engineering</th><th>Data &amp; tools</th><th>Core strengths</th></tr></thead>
+          <tbody>
+            <tr><td>01</td><td>Drilling &amp; well-planning fundamentals</td><td>Microsoft Excel</td><td>Teamwork &amp; collaboration</td></tr>
+            <tr><td>02</td><td>Reservoir characterisation &amp; simulation</td><td>Microsoft Power BI</td><td>Leadership</td></tr>
+            <tr><td>03</td><td>Well log analysis</td><td>CMG Builder</td><td>Problem solving</td></tr>
+            <tr><td>04</td><td>Response Surface Methodology (RSM/CCD)</td><td>Data visualisation &amp; reporting</td><td>Technical reporting</td></tr>
+            <tr><td>05</td><td>Geotechnical inspection &amp; risk assessment</td><td>Lean Six Sigma (Green Belt)</td><td>Working under pressure</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="bubble"><span class="t">04</span><span class="b">D</span></div><h2>Education</h2><div class="rule"></div><span class="ref">SECT. D–D</span></div>
+      <div class="edu">
+        <div class="box crop reveal">
+          <div class="tl-meta">2023 – 2027</div>
+          <h3>BEng (Hons) Petroleum Engineering</h3>
+          <div class="muted">Asia Pacific University of Technology &amp; Innovation · dual award with De Montfort University</div>
+          <ul>
+            <li>3rd place, 2nd Oil and Gas Platform Design Competition</li>
+            <li>Top 10 Finalist, GoTech AI Hackathon 2025</li>
+            <li>Lean Six Sigma Green Belt certified</li>
+            <li>SPE Member</li>
+          </ul>
+        </div>
+        <div class="box crop reveal">
+          <div class="tl-meta">2015 – 2020</div>
+          <h3>Secondary Education</h3>
+          <div class="muted">Lechwe Educational Trust, Zambia</div>
+          <ul>
+            <li>Head Prefect (2019–2020); Prefect (2017–2020)</li>
+            <li>National Age Group Swimming Champion of Zambia, 2018</li>
+            <li>Member of the Zambia International Swimming Team</li>
+            <li>1st Team Swimming Captain, School and Club (2016–2020)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap reveal">
+      <div class="pump-wrap">
+        <svg class="pump" viewBox="0 0 300 175" role="img" aria-label="Line drawing of an oil pumpjack" fill="none" stroke="#eaf3fc" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 150 H290" stroke-width="1.5"/>
+          <path d="M14 150 l-8 8 M34 150 l-8 8 M54 150 l-8 8 M74 150 l-8 8 M94 150 l-8 8 M114 150 l-8 8 M134 150 l-8 8 M154 150 l-8 8 M174 150 l-8 8 M194 150 l-8 8 M214 150 l-8 8 M234 150 l-8 8 M254 150 l-8 8 M274 150 l-8 8 M294 150 l-8 8" stroke-width=".7" opacity=".5"/>
+          <!-- wellhead -->
+          <path d="M30 132 H51" stroke-width="1.3"/>
+          <rect x="51" y="124" width="8" height="26" stroke-width="1.3"/>
+          <rect x="49" y="118" width="12" height="6" stroke-width="1.3"/>
+          <!-- skid & samson post -->
+          <rect x="95" y="142" width="155" height="8" stroke-width="1.3"/>
+          <path d="M128 142 L150 62 L172 142 M137 110 H163 M140 98 L160 98" stroke-width="1.6"/>
+          <!-- gearbox -->
+          <rect x="201" y="113" width="28" height="29" stroke-width="1.3"/>
+          <!-- crank + counterweight (rotates about 215,125) -->
+          <g id="pjCrank">
+            <path d="M201 121 H232 V129 H201 Z" stroke-width="1.3"/>
+            <path d="M201 116 H192 V134 H201 Z" stroke="#8fd8ff" stroke-width="1.3"/>
+            <circle cx="230" cy="125" r="2.2" stroke-width="1.2"/>
+          </g>
+          <circle cx="215" cy="125" r="3" stroke-width="1.2"/>
+          <!-- pitman arm -->
+          <line id="pjPitman" x1="215" y1="62" x2="230" y2="125" stroke-width="1.6"/>
+          <!-- polished rod, carrier bar, bridle -->
+          <line id="pjRod" x1="55" y1="88" x2="55" y2="124" stroke-width="1.2"/>
+          <line id="pjCarrier" x1="49" y1="88" x2="61" y2="88" stroke-width="1.6"/>
+          <line id="pjWire" x1="55" y1="62" x2="55" y2="88" stroke-width=".9" stroke="#8fd8ff"/>
+          <!-- walking beam + horse head (rotates about 150,62) -->
+          <g id="pjBeam">
+            <rect x="72" y="58" width="150" height="8" stroke-width="1.6"/>
+            <path d="M78 48 L60.7 29.5 A95 95 0 0 0 60.7 94.5 L78 76 Z" stroke="#8fd8ff" stroke-width="1.6"/>
+            <circle cx="215" cy="62" r="3" stroke-width="1.2"/>
+          </g>
+          <circle cx="150" cy="62" r="4" stroke-width="1.5"/>
+          <!-- dimension -->
+          <path d="M55 168 H250 M55 163 V173 M250 163 V173" stroke="#8fd8ff" stroke-width=".8"/>
+          <text x="152" y="166" fill="#8fd8ff" stroke="none" font-family="IBM Plex Mono" font-size="8" text-anchor="middle">PUMPJACK · ELEVATION</text>
+        </svg>
+      </div>
+      <div class="eyebrow">Let's talk</div>
+      <h2>Open to graduate opportunities</h2>
+      <p class="muted">If you're hiring for drilling, reservoir or production engineering roles, I'd be glad to hear from you. References are available on request.</p>
+      <div class="email">grahamhbagley@gmail.com</div>
+      <div class="cta" style="margin-top:22px">
+        <button class="btn primary" id="copyBtn" type="button">Copy email</button>
+        <a class="btn" href="mailto:grahamhbagley@gmail.com">Send an email</a>
+      </div>
+      <span id="copied" aria-live="polite"></span>
+    </div>
+  </section>
+
+  </div>
+
+  <div data-panel="plo" hidden>
+    <section style="border-top:none">
+      <div class="wrap">
+        <div class="sec-head"><div class="bubble"><span class="t">02</span><span class="b">PLO</span></div><h2>Programme Learning Outcomes</h2><div class="rule"></div><span class="ref">SHEET 2</span></div>
+        <div class="reserved crop"><div><b>Sheet reserved</b><span>PLO content to follow</span></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div data-panel="swot" hidden>
+    <section style="border-top:none">
+      <div class="wrap">
+        <div class="sec-head"><div class="bubble"><span class="t">03</span><span class="b">S</span></div><h2>SWOT analysis</h2><div class="rule"></div><span class="ref">SHEET 3</span></div>
+        <div class="reserved crop"><div><b>Sheet reserved</b><span>SWOT content to follow</span></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div data-panel="projects" hidden>
+  <section id="project-list" style="border-top:none">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="bubble"><span class="t">04</span><span class="b">P</span></div><h2>Projects &amp; achievements</h2><div class="rule"></div><span class="ref">SHEET 4</span></div>
+      <div class="grid">
+        <article class="card crop reveal">
+          <div class="card-top"><span>Final Year Project</span><span>P-01</span></div>
+          <div class="card-body">
+            <h3>Optimising KOH-catalysed biodiesel production</h3>
+            <p>Optimising the KOH-catalysed ethanolysis of refined palm oil into biodiesel with a Central Composite Design and Response Surface Methodology (CCD-RSM) framework, to find the process conditions that maximise yield.</p>
+            <div class="chips"><span class="chip">CCD-RSM</span><span class="chip">Process optimisation</span><span class="chip">Lab research</span></div>
+          </div>
+        </article>
+        <article class="card crop reveal">
+          <div class="card-top"><span class="award">★ 3rd Place</span><span>P-02</span></div>
+          <div class="card-body">
+            <h3>2nd Oil &amp; Gas Platform Design Competition</h3>
+            <p>Placed third as part of a team designing an offshore oil and gas platform concept, balancing structural, operational and safety requirements.</p>
+            <div class="chips"><span class="chip">Offshore design</span><span class="chip">Teamwork</span></div>
+          </div>
+        </article>
+        <article class="card crop reveal">
+          <div class="card-top"><span class="award">★ Top 10 Finalist</span><span>P-03</span></div>
+          <div class="card-body">
+            <h3>GoTech AI Hackathon 2025</h3>
+            <p>Reached the top ten in a competitive hackathon by developing an AI-driven solution under tight time constraints.</p>
+            <div class="chips"><span class="chip">AI</span><span class="chip">Rapid prototyping</span></div>
+          </div>
+        </article>
+        <article class="card crop reveal">
+          <div class="card-top"><span>Reservoir Engineering</span><span>P-04</span></div>
+          <div class="card-body">
+            <h3>Cendor field reservoir simulation</h3>
+            <p>Built a reservoir simulation model of the Cendor field in CMG Builder as part of coursework in reservoir modelling and subsurface characterisation.</p>
+            <div class="chips"><span class="chip">CMG Builder</span><span class="chip">Reservoir simulation</span></div>
+          </div>
+        </article>
+        <article class="card crop reveal">
+          <div class="card-top"><span>Petrophysics</span><span>P-05</span></div>
+          <div class="card-body">
+            <h3>Well log analysis: Pahang wells</h3>
+            <p>Calculated shale volume (V<sub>sh</sub>) from gamma ray index (I<sub>GR</sub>) and combined the log images for four wells to compare formation characteristics across the area.</p>
+            <div class="chips"><span class="chip">Well logs</span><span class="chip">V<sub>sh</sub> / I<sub>GR</sub></span></div>
+          </div>
+        </article>
+        <article class="card crop reveal">
+          <div class="card-top"><span>Industry</span><span>P-06</span></div>
+          <div class="card-body">
+            <h3>Operational dashboards at Petra Diamonds</h3>
+            <p>Designed Excel and Power BI dashboards that turned production stability and inspection data into clear visuals for engineering and management review.</p>
+            <div class="chips"><span class="chip">Power BI</span><span class="chip">Excel</span><span class="chip">Reporting</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <div>Drawn by<b>G. H. Bagley</b></div>
+      <div>Dwg no.<b>GHB-2026-001</b></div>
+      <div>Sheet<b id="sheetNo">1 of 4</b></div>
+      <div>Rev<b>C · 2026</b></div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  document.getElementById('copyBtn').addEventListener('click', async () => {
+    const out = document.getElementById('copied');
+    try {
+      await navigator.clipboard.writeText('grahamhbagley@gmail.com');
+      out.textContent = 'Email copied to clipboard';
+    } catch (e) {
+      out.textContent = 'Copy failed. Select the address above instead.';
+    }
+    setTimeout(() => out.textContent = '', 2500);
+  });
+
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: .12}) : null;
+  document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+
+  const STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function unroll(p){
+    p.querySelectorAll('.reveal:not(.in)').forEach(el => {
+      if (el.getBoundingClientRect().top < innerHeight) {
+        el.style.transition = 'none'; el.classList.add('in');
+        requestAnimationFrame(() => requestAnimationFrame(() => el.style.transition = ''));
+      }
+    });
+    if(STILL || !p.animate) return;
+    const H = p.offsetHeight;
+    const V = Math.max(200, Math.min(H, innerHeight - p.getBoundingClientRect().top));
+    const r = document.createElement('div'); r.className = 'roller'; r.style.top = p.offsetTop + 'px'; p.parentElement.appendChild(r);
+    const opts = {duration:1100, easing:'cubic-bezier(.33,.8,.35,1)'};
+    p.animate([
+      {clipPath:`inset(0 0 ${H}px 0)`},
+      {clipPath:`inset(0 0 ${H - V}px 0)`, offset:.9},
+      {clipPath:'inset(0 0 0 0)'}
+    ], opts);
+    r.animate([
+      {transform:'translateY(-12px)', opacity:1},
+      {transform:`translateY(${V - 12}px)`, opacity:1, offset:.9},
+      {transform:`translateY(${V - 12}px)`, opacity:0}
+    ], opts).onfinish = () => r.remove();
+  }
+  // tabs (hash routing)
+  const TABS=['about','plo','swot','projects']; let current=null;
+  function route(){
+    let h=decodeURIComponent(location.hash.slice(1));
+    const isTab=TABS.includes(h);
+    if(!isTab){
+      const el=h && document.getElementById(h);
+      const p=el && el.closest('[data-panel]');
+      h = p ? p.dataset.panel : (current || 'about');
+    }
+    if(h!==current){
+      document.querySelectorAll('[data-panel]').forEach(p=>p.hidden = p.dataset.panel!==h);
+      document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-selected', a.getAttribute('href')==='#'+h));
+      document.body.dataset.theme=h;
+      document.getElementById('sheetNo').textContent=(TABS.indexOf(h)+1)+' of 4';
+      current=h;
+      if(isTab) window.scrollTo(0,0);
+      unroll(document.querySelector(`[data-panel="${h}"]`));
+      if(typeof updateShaft==='function') requestAnimationFrame(updateShaft);
+    }
+  }
+  addEventListener('hashchange',route);
+  route();
+
+  // mine shaft: cage descends with scroll
+  const body = document.getElementById('shaftBody'), cage = document.getElementById('cage'),
+        cable = document.getElementById('cable'), depth = document.getElementById('depth'),
+        dim = document.getElementById('depthDim'), sheave = document.getElementById('sheave');
+  const MAX_DEPTH = 1200; let ticking = false;
+  function updateShaft(){
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    const travel = body.clientHeight - cage.offsetHeight - 52;
+    const y = p * travel;
+    cage.style.transform = `translateY(${y}px)`;
+    cable.style.height = (y + 1) + 'px';
+    dim.style.height = (y + cage.offsetHeight) + 'px';
+    depth.textContent = Math.round(p * MAX_DEPTH).toLocaleString() + ' m';
+    sheave.setAttribute('transform', `rotate(${(scrollY * 0.6) % 360} 50 18)`);
+    ticking = false;
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateShaft); } }, {passive:true});
+  addEventListener('resize', updateShaft);
+  updateShaft();
+  // pumpjack linkage: crank drives pitman, pitman rocks beam, horse head lifts polished rod
+  (function(){
+    const P={x:150,y:62}, C={x:215,y:125}, R=15, L2=65, LP=63, L1=95, CARRIER0=88;
+    const crank=document.getElementById('pjCrank'), beam=document.getElementById('pjBeam'),
+          pit=document.getElementById('pjPitman'), rod=document.getElementById('pjRod'),
+          car=document.getElementById('pjCarrier'), wire=document.getElementById('pjWire');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function frame(t){
+      const th = still ? -Math.PI/2 : (t/1000)*1.4;          // crank angle
+      const K = {x:C.x + R*Math.cos(th), y:C.y + R*Math.sin(th)};
+      // tail point T = intersection of circle(P,L2) and circle(K,LP), upper solution
+      const dx=K.x-P.x, dy=K.y-P.y, d=Math.hypot(dx,dy);
+      const a=(L2*L2 - LP*LP + d*d)/(2*d), h=Math.sqrt(Math.max(0,L2*L2-a*a));
+      const mx=P.x+a*dx/d, my=P.y+a*dy/d;
+      const T1={x:mx+h*dy/d, y:my-h*dx/d}, T2={x:mx-h*dy/d, y:my+h*dx/d};
+      const T = T1.y < T2.y ? T1 : T2;
+      const phi=Math.atan2(T.y-P.y, T.x-P.x);
+      beam.setAttribute('transform',`rotate(${phi*180/Math.PI} 150 62)`);
+      crank.setAttribute('transform',`rotate(${th*180/Math.PI} 215 125)`);
+      pit.setAttribute('x1',T.x); pit.setAttribute('y1',T.y); pit.setAttribute('x2',K.x); pit.setAttribute('y2',K.y);
+      const cy = CARRIER0 - L1*phi;                          // bridle wraps the horse-head arc
+      car.setAttribute('y1',cy); car.setAttribute('y2',cy);
+      rod.setAttribute('y1',cy); wire.setAttribute('y2',cy);
+      if(!still) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+</script>
+</body>
+</html>
